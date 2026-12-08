@@ -4,6 +4,7 @@ import { CommerceProvider } from './context/CommerceContext'
 import SiteLayout from './components/SiteLayout'
 import AboutPage from './pages/AboutPage'
 import ArtisansPage from './pages/ArtisansPage'
+import ArtisanProfilePage from './pages/ArtisanProfilePage'
 import CartPage from './pages/CartPage'
 import CatalogPage from './pages/CatalogPage'
 import HomePage from './pages/HomePage'
@@ -33,6 +34,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/catalogo" element={<CatalogPage />} />
             <Route path="/artesanas" element={<ArtisansPage />} />
+            <Route path="/artesanas/:artisanId" element={<ArtisanProfilePage />} />
             <Route path="/producto/:productId" element={<ProductDetailPage />} />
             <Route path="/carrito" element={<CartPage />} />
             <Route path="/nosotros" element={<AboutPage />} />

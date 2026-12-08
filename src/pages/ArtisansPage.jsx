@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { artisans, formatPrice, getProductsByArtisan, imageUrl } from '../data/demoData'
+import { ArrowIcon } from '../components/Icons'
+import { artisans, getProductsByArtisan, imageUrl } from '../data/demoData'
 
 export default function ArtisansPage() {
   return (
@@ -14,32 +15,22 @@ export default function ArtisansPage() {
       </div>
       <div className="artisan-directory">
         {artisans.map((artisan) => {
-          const artisanProducts = getProductsByArtisan(artisan.id)
+          const productCount = getProductsByArtisan(artisan.id).length
           return (
-            <article className="artisan-profile" key={artisan.id}>
-              <div className="artisan-profile-photo">
-                <img src={imageUrl(artisan.image, 900)} alt="Cerámica ilustrativa; no es una fotografía de la artesana" loading="lazy" />
+            <article className="artisan-directory-card" key={artisan.id}>
+              <Link className="artisan-directory-image" to={`/artesanas/${artisan.id}`} aria-label={`Conocer el perfil demostrativo de ${artisan.name}`}>
+                <img src={imageUrl(artisan.image, 720)} alt="Cerámica ilustrativa; no es una fotografía de la artesana" loading="lazy" />
                 <span>IMAGEN ILUSTRATIVA</span>
-              </div>
-              <div className="artisan-profile-copy">
+                <b>{String(artisan.id).slice(-2)}</b>
+              </Link>
+              <div className="artisan-directory-copy">
                 <p className="eyebrow">{artisan.place}</p>
-                <h2>{artisan.name}</h2>
-                <p className="artisan-specialty">{artisan.craft}</p>
-                <details className="artisan-story">
-                  <summary>Conocer su historia y sus piezas</summary>
-                  <p>{artisan.story}</p>
-                  <h3>Piezas de {artisan.name.split(' ')[0]}</h3>
-                  {artisanProducts.length ? (
-                    <ul>
-                      {artisanProducts.map((product) => (
-                        <li key={product.id}>
-                          <Link to={`/producto/${product.id}`}>{product.name}</Link>
-                          <span>{formatPrice(product.price)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : <p>Próximamente habrá piezas de demostración para este perfil.</p>}
-                </details>
+                <h2><Link to={`/artesanas/${artisan.id}`}>{artisan.name}</Link></h2>
+                <p>{artisan.craft} · Perfil de demostración</p>
+                <div className="artisan-directory-bottom">
+                  <span>{productCount} {productCount === 1 ? 'pieza demostrativa' : 'piezas demostrativas'}</span>
+                  <Link to={`/artesanas/${artisan.id}`} aria-label={`Ver perfil de ${artisan.name}`}><ArrowIcon diagonal /></Link>
+                </div>
               </div>
             </article>
           )
