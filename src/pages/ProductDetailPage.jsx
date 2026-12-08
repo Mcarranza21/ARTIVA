@@ -3,15 +3,14 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
 import { ArrowIcon } from '../components/Icons'
 import { useCommerce } from '../context/useCommerce'
-import { categories, formatPrice, getArtisan, imageUrl, products } from '../data/demoData'
+import { formatPrice, getArtisan, imageUrl, products } from '../data/demoData'
 
 function ProductDetail({ product }) {
   const [selectedImage, setSelectedImage] = useState(product.image)
   const [added, setAdded] = useState(false)
   const { addToCart } = useCommerce()
   const artisan = getArtisan(product.artisanId)
-  const categoryImage = categories.find((category) => category.name === product.category)?.image
-  const gallery = [...new Set([product.image, categoryImage].filter(Boolean))]
+  const gallery = [product.image]
   const otherProducts = products.filter((item) => item.artisanId === product.artisanId && item.id !== product.id)
 
   function handleAdd() {
@@ -48,7 +47,7 @@ function ProductDetail({ product }) {
           <dl className="detail-specs"><div><dt>Autoría</dt><dd>{artisan?.name} · perfil demostrativo</dd></div><div><dt>Origen</dt><dd>Santa Cruz Chinautla, Guatemala</dd></div><div><dt>Materiales</dt><dd>{product.materials}</dd></div><div><dt>Modelo</dt><dd>Consignación · envío a cargo del cliente</dd></div></dl>
           {artisan && (
             <div className="detail-artisan">
-              <img src={imageUrl(artisan.image, 120)} alt="Cerámica ilustrativa, no es retrato de la artesana" />
+              <span className="detail-artisan-monogram" aria-hidden="true">{String(artisan.id).slice(-2)}</span>
               <div><span>CREADO POR</span><strong>{artisan.name}</strong><Link to="/artesanas">Conocer perfiles <ArrowIcon /></Link></div>
             </div>
           )}

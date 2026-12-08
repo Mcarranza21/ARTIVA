@@ -2,12 +2,12 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
 import { ArrowIcon } from '../components/Icons'
 import { artisans, getArtisan, getProductsByArtisan } from '../data/demoData'
-import artisanIllustration from '../assets/artiva-artisan-demo.png'
 
 export default function ArtisanProfilePage() {
   const { artisanId } = useParams()
   const artisan = getArtisan(artisanId)
   const creations = getProductsByArtisan(artisanId)
+  const participantNumber = String(artisan?.id ?? '').slice(-2)
 
   if (!artisan) return <Navigate to="/artesanas" replace />
 
@@ -22,12 +22,15 @@ export default function ArtisanProfilePage() {
 
       <header className="artisan-profile-hero section-wrap">
         <div className="artisan-profile-hero-image">
-          <img src={artisanIllustration} alt="Ilustración generada de una mujer trabajando una pieza de barro; no representa a una beneficiaria real" fetchPriority="high" />
-          <span>Imagen ilustrativa · No representa a una beneficiaria real</span>
+          <div className={`artisan-profile-monogram artisan-tone-${Number(participantNumber) % 4}`} role="img" aria-label={`${artisan.name}, perfil de demostración; sin fotografía individual autorizada`}>
+            <span className="artisan-profile-monogram-mark" aria-hidden="true">AP</span>
+            <strong>{artisan.name}</strong>
+            <small>Sin fotografía individual autorizada</small>
+          </div>
         </div>
         <div className="artisan-profile-hero-copy">
           <p className="eyebrow"><span className="eyebrow-line" /> SANTA CRUZ CHINAUTLA · GUATEMALA</p>
-          <p className="artisan-profile-number">PARTICIPANTE {String(artisan.id).slice(-2)}</p>
+          <p className="artisan-profile-number">PARTICIPANTE {participantNumber}</p>
           <h1>{artisan.name}</h1>
           <p className="artisan-profile-intro">Este perfil de demostración está preparado para presentar su trabajo cuando la participante revise y autorice la información.</p>
           {creations.length > 0 && <Link className="button button-dark" to={`/catalogo?artesana=${artisan.id}`}>Explorar sus productos <ArrowIcon /></Link>}

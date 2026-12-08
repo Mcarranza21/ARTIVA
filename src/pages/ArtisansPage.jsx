@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowIcon } from '../components/Icons'
-import { artisans, getProductsByArtisan, imageUrl } from '../data/demoData'
+import { artisans, getProductsByArtisan } from '../data/demoData'
 
 export default function ArtisansPage() {
   return (
@@ -11,7 +11,7 @@ export default function ArtisansPage() {
         <p>La iniciativa comienza con 15 mujeres de Santa Cruz Chinautla. Sus nombres e historias se mostrarán cuando estén confirmados y autorizados.</p>
       </div>
       <div className="demo-notice" role="note">
-        <strong>Directorio de demostración.</strong> Las imágenes muestran cerámica ilustrativa, no a las artesanas. Los perfiles permanecen anónimos hasta contar con datos confirmados y autorización.
+        <strong>Directorio de demostración.</strong> Las iniciales identifican perfiles provisionales; no son fotografías de las artesanas. Los perfiles permanecen anónimos hasta contar con datos confirmados y autorización.
       </div>
       <div className="artisan-directory">
         {artisans.map((artisan) => {
@@ -19,8 +19,8 @@ export default function ArtisansPage() {
           return (
             <article className="artisan-directory-card" key={artisan.id}>
               <Link className="artisan-directory-image" to={`/artesanas/${artisan.id}`} aria-label={`Conocer el perfil demostrativo de ${artisan.name}`}>
-                <img src={imageUrl(artisan.image, 720)} alt="Cerámica ilustrativa; no es una fotografía de la artesana" loading="lazy" />
-                <span>IMAGEN ILUSTRATIVA</span>
+                <span className="artisan-directory-monogram" aria-hidden="true">AP</span>
+                <span className="artisan-directory-label">PERFIL DEMOSTRATIVO</span>
                 <b>{String(artisan.id).slice(-2)}</b>
               </Link>
               <div className="artisan-directory-copy">

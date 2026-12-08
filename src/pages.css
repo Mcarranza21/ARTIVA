@@ -380,3 +380,30 @@
   .artisan-directory-image { aspect-ratio: 1.4; }
   .artisan-future-details { grid-template-columns: 1fr; }
 }
+
+
+/* Recursos de identificación demostrativa para las artesanas */
+.artisan-directory-image { display: grid; place-items: center; background: linear-gradient(145deg, #e6dfcf, #c7b99e); }
+.artisan-directory-card:nth-child(4n + 2) .artisan-directory-image { background: linear-gradient(145deg, #ded5c0, #9a765c); }
+.artisan-directory-card:nth-child(4n + 3) .artisan-directory-image { background: linear-gradient(145deg, #d7d9c9, #858b69); }
+.artisan-directory-card:nth-child(4n + 4) .artisan-directory-image { background: linear-gradient(145deg, #ead9c8, #ba8067); }
+.artisan-directory-image::after { z-index: 0; }
+.artisan-directory-image .artisan-directory-monogram { left: 50%; top: 50%; bottom: auto; width: 76px; height: 76px; display: grid; place-items: center; transform: translate(-50%, -50%); border: 1px solid rgba(255,255,255,.85); border-radius: 50%; color: white; font-family: var(--serif); font-size: 31px; letter-spacing: 2px; }
+.artisan-profile-monogram { width: 100%; height: 100%; min-height: 410px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px; padding: 24px; background: linear-gradient(145deg, #e6dfcf, #b8a98c); color: var(--olive-dark); text-align: center; }
+.artisan-profile-monogram.artisan-tone-1 { background: linear-gradient(145deg, #e4d9c5, #9b765c); color: #fffdf8; }
+.artisan-profile-monogram.artisan-tone-2 { background: linear-gradient(145deg, #e2e1d4, #8a8e75); }
+.artisan-profile-monogram.artisan-tone-3 { background: linear-gradient(145deg, #ead9c8, #bd856a); }
+.artisan-profile-monogram-mark { width: 112px; height: 112px; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-family: var(--serif); font-size: 47px; letter-spacing: 3px; }
+.artisan-profile-monogram strong { font-family: var(--serif); font-size: clamp(22px, 3vw, 32px); font-weight: 400; }
+.artisan-profile-monogram small { font-size: 8px; letter-spacing: .8px; }
+.detail-artisan-monogram { width: 48px; height: 48px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid #c8c5b8; border-radius: 50%; background: #e6dfcf; color: var(--olive-dark); font-family: var(--serif); font-size: 17px !important; letter-spacing: 0 !important; }
+.artisan-photo-placeholder { display: grid; place-items: center; background: linear-gradient(145deg, #cfc7b5, #8d876f); }
+.artisan-card:nth-child(2) .artisan-photo-placeholder { background: linear-gradient(145deg, #d9c6ae, #9c765d); }
+.artisan-card:nth-child(3) .artisan-photo-placeholder { background: linear-gradient(145deg, #d5d7c8, #777e66); }
+.artisan-photo-placeholder .artisan-home-monogram { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); width: 86px; height: 86px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.85); border-radius: 50%; font-family: var(--serif); font-size: 36px; letter-spacing: 3px; }
+.artisan-photo-placeholder > span:last-child { z-index: 1; }
+@media (max-width: 760px) {
+  .artisan-directory-image .artisan-directory-monogram { left: 50%; top: 50%; bottom: auto; width: 64px; height: 64px; font-size: 27px; }
+  .artisan-profile-monogram { min-height: 0; }
+  .artisan-profile-monogram-mark { width: 88px; height: 88px; font-size: 38px; }
+}

@@ -75,9 +75,9 @@ export default function HomePage() {
         <div className="artisan-list">
           {artisans.slice(0, 3).map((artisan) => (
             <article className="artisan-card" key={artisan.id}>
-              <div className="artisan-photo">
-                <img src={imageUrl(artisan.image, 720)} alt="Cerámica ilustrativa; no es un retrato de la artesana" loading="lazy" />
-                <span>IMAGEN ILUSTRATIVA</span>
+              <div className="artisan-photo artisan-photo-placeholder" role="img" aria-label={`${artisan.name}, perfil de demostración sin fotografía individual autorizada`}>
+                <span className="artisan-home-monogram" aria-hidden="true">AP</span>
+                <span>PERFIL DEMOSTRATIVO · {String(artisan.id).slice(-2)}</span>
               </div>
               <div className="artisan-details">
                 <div><h3>{artisan.name}</h3><p>{artisan.place}</p></div>
