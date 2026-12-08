@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowIcon } from '../components/Icons'
 import { useCommerce } from '../context/useCommerce'
 import { formatPrice } from '../data/demoData'
+import { createOrderDraft } from '../data/commerceModel'
 
 export default function OrderPage() {
   const { items, subtotal, clearCart } = useCommerce()
@@ -12,6 +13,7 @@ export default function OrderPage() {
 
   function validateField(name, rawValue) {
     const value = rawValue.trim()
+    if (!value && name === 'email') return ''
     if (!value) return 'Este campo es obligatorio.'
     if (name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
       return 'Ingresa un correo electrónico válido.'
@@ -46,12 +48,11 @@ export default function OrderPage() {
     if (!valid) return
 
     const formData = Object.fromEntries(submittedData.entries())
-    const request = {
-      createdAt: new Date().toISOString(),
+    const request = createOrderDraft({
       buyer: formData,
       items: items.map(({ product, quantity }) => ({ productId: product.id, quantity })),
-      subtotal,
-    }
+      products: items.map(({ product }) => product),
+    })
 
     try {
       const savedRequests = JSON.parse(window.localStorage.getItem('artiva-order-requests-v1') || '[]')
@@ -72,7 +73,7 @@ export default function OrderPage() {
         <h1>Solicitar pedido</h1>
         <p>Cuéntanos cómo contactarte para coordinar tu solicitud.</p>
       </div>
-      <div className="demo-notice" role="note"><strong>Solicitud de demostración.</strong> Este formulario guarda los datos solo en este navegador. No se envía al equipo ARTIVA y no se realizan pagos.</div>
+      <div className="demo-notice" role="note"><strong>Solicitud de demostración.</strong> Este formulario guarda los datos solo en este navegador. No se envía al equipo ARTIVA y no se realizan pagos. En el modelo comercial, ARTIVA coordina con la artesana y el cliente asume el envío.</div>
       {submitted ? (
         <div className="order-success" role="status">
           <span className="success-mark">A</span>
@@ -98,7 +99,7 @@ export default function OrderPage() {
                 {errors.name && <span className="field-error" id="name-error" role="alert">{errors.name}</span>}
               </label>
               <label className="form-field">
-                Correo electrónico
+                Correo electrónico (opcional)
                 <input name="email" type="email" autoComplete="email" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} onBlur={(event) => setErrors((current) => ({ ...current, email: validateField('email', event.target.value) }))} onChange={(event) => { if (errors.email) setErrors((current) => ({ ...current, email: validateField('email', event.target.value) })) }} />
                 {errors.email && <span className="field-error" id="email-error" role="alert">{errors.email}</span>}
               </label>
@@ -135,6 +136,7 @@ export default function OrderPage() {
                 ))}
               </div>
               <div className="order-grand-total"><span>Subtotal general</span><strong>{formatPrice(subtotal)}</strong></div>
+              <div className="order-grand-total"><span>Costo de envío</span><span>Pendiente de cotización</span></div>
             </section>
             <label className={`form-consent${errors.demoConsent ? ' has-error' : ''}`}>
               <input name="demoConsent" type="checkbox" checked={demoAccepted} aria-invalid={Boolean(errors.demoConsent)} aria-describedby={errors.demoConsent ? 'demo-consent-error' : undefined} onChange={(event) => { setDemoAccepted(event.target.checked); if (event.target.checked) setErrors((current) => ({ ...current, demoConsent: '' })) }} />

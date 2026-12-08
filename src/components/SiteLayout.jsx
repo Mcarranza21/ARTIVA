@@ -11,13 +11,13 @@ function SiteHeader() {
   return (
     <>
       <div className="announcement">
-        Cada pieza cuenta una historia. Cada compra transforma una vida.
-        <Link to="/nosotros" onClick={closeMenu}>Descubre nuestro impacto <ArrowIcon diagonal /></Link>
+        Arte que conecta, talento que transforma.
+        <Link to="/nosotros" onClick={closeMenu}>Conoce nuestro modelo <ArrowIcon diagonal /></Link>
       </div>
       <header className="site-header">
         <Link className="brand" to="/" aria-label="ARTIVA, ir al inicio" onClick={closeMenu}>
           <span className="brand-mark" aria-hidden="true">A</span>
-          <span>ARTIVA<small>HECHO CON RAÍZ</small></span>
+          <span>ARTIVA<small>ARTE QUE CONECTA</small></span>
         </Link>
         <button
           type="button"
@@ -52,10 +52,10 @@ function SiteFooter() {
         <div className="footer-brand-block">
           <Link className="brand brand-footer" to="/">
             <span className="brand-mark" aria-hidden="true">A</span>
-            <span>ARTIVA<small>HECHO CON RAÍZ</small></span>
+            <span>ARTIVA<small>ARTE QUE CONECTA</small></span>
           </Link>
-          <p>Arte que conecta comunidades.<br />Talento que transforma historias.</p>
-          <span className="footer-location">Guatemala, Centroamérica</span>
+          <p>Arte que conecta,<br />talento que transforma.</p>
+          <span className="footer-location">Cerámica de Santa Cruz Chinautla, Guatemala</span>
         </div>
         <div className="footer-column">
           <h3>Explora</h3>
@@ -67,18 +67,18 @@ function SiteFooter() {
           <h3>Conócenos</h3>
           <Link to="/nosotros">Nuestra historia</Link>
           <Link to="/pedido">Solicitar pedido</Link>
-          <a href="mailto:hola@artiva.gt">Trabaja con nosotras</a>
+          <Link to="/nosotros">Nuestro modelo comercial</Link>
         </div>
         <div className="footer-contact">
-          <h3>Hablemos bonito</h3>
-          <p>¿Tienes una pregunta o quieres colaborar?</p>
-          <a href="mailto:hola@artiva.gt">hola@artiva.gt <ArrowIcon diagonal /></a>
-          <span>Instagram&nbsp;&nbsp; · &nbsp;&nbsp;Facebook</span>
+          <h3>Comercio con propósito</h3>
+          <p>Consignación, autoría y precios definidos por cada artesana.</p>
+          <Link to="/nosotros">Conoce cómo funciona <ArrowIcon diagonal /></Link>
+          <span>Envío a cargo de la persona compradora.</span>
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2025 ARTIVA. Hecho con raíz en Guatemala.</span>
-        <span>Comercio justo · Diseño con propósito</span>
+        <span>© ARTIVA · Arte que conecta, talento que transforma.</span>
+        <span>Autoría reconocida · Comercialización bajo consignación</span>
       </div>
     </footer>
   )

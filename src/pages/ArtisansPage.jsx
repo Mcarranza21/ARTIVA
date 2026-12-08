@@ -7,10 +7,10 @@ export default function ArtisansPage() {
       <div className="page-heading">
         <p className="eyebrow"><span className="eyebrow-line" /> LAS MANOS DETRÁS DE CADA HISTORIA</p>
         <h1>Artesanas</h1>
-        <p>Conoce a las creadoras, sus oficios y las historias que inspiran sus piezas.</p>
+        <p>La iniciativa comienza con 15 mujeres de Santa Cruz Chinautla. Sus nombres e historias se mostrarán cuando estén confirmados y autorizados.</p>
       </div>
       <div className="demo-notice" role="note">
-        <strong>Perfiles de demostración.</strong> Los nombres, retratos, historias y productos de esta página son ejemplos para mostrar cómo se verá el directorio.
+        <strong>Directorio de demostración.</strong> Las imágenes muestran cerámica ilustrativa, no a las artesanas. Los perfiles permanecen anónimos hasta contar con datos confirmados y autorización.
       </div>
       <div className="artisan-directory">
         {artisans.map((artisan) => {
@@ -18,13 +18,13 @@ export default function ArtisansPage() {
           return (
             <article className="artisan-profile" key={artisan.id}>
               <div className="artisan-profile-photo">
-                <img src={imageUrl(artisan.image, 900)} alt={`Retrato de demostración para ${artisan.name}`} loading="lazy" />
-                <span>PERFIL DE DEMOSTRACIÓN</span>
+                <img src={imageUrl(artisan.image, 900)} alt="Cerámica ilustrativa; no es una fotografía de la artesana" loading="lazy" />
+                <span>IMAGEN ILUSTRATIVA</span>
               </div>
               <div className="artisan-profile-copy">
                 <p className="eyebrow">{artisan.place}</p>
                 <h2>{artisan.name}</h2>
-                <p className="artisan-specialty">Especialidad · {artisan.craft}</p>
+                <p className="artisan-specialty">{artisan.craft}</p>
                 <details className="artisan-story">
                   <summary>Conocer su historia y sus piezas</summary>
                   <p>{artisan.story}</p>

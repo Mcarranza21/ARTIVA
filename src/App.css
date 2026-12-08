@@ -34,6 +34,7 @@
 .text-link:hover svg { transform: translateX(4px); }
 .hero-proof { display: flex; align-items: center; gap: 13px; margin-top: auto; padding-top: 52px; }
 .avatar-stack { display: flex; padding-left: 3px; }
+.artisan-count-number { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--terracotta); border-radius: 50%; background: var(--ivory); color: var(--olive-dark); font-family: var(--serif); font-size: 19px; }
 .avatar-stack img { width: 31px; height: 31px; border-radius: 50%; object-fit: cover; border: 2px solid #eee9df; margin-left: -5px; }
 .hero-proof p { color: #77766b; font-size: 9px; line-height: 1.65; }
 .hero-proof strong { color: var(--olive-dark); font-weight: 600; }

@@ -40,7 +40,7 @@ export default function CartPage() {
           <aside className="cart-summary">
             <h2>Resumen</h2>
             <div><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div>
-            <p>El envío y la disponibilidad se confirmarían al coordinar el pedido.</p>
+            <p>La artesana define el precio. ARTIVA coordina el pedido y la entrega bajo consignación; el costo de envío corresponde al cliente. Disponibilidad por confirmar.</p>
             <Link to="/pedido" className="button button-dark">Solicitar pedido <ArrowIcon /></Link>
             <Link className="continue-shopping" to="/catalogo">Seguir explorando</Link>
           </aside>

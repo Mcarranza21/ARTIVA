@@ -35,10 +35,10 @@ export default function CatalogPage() {
       <div className="page-heading">
         <p className="eyebrow"><span className="eyebrow-line" /> COLECCIÓN ARTIVA</p>
         <h1>Catálogo</h1>
-        <p>Encuentra piezas únicas y conoce a las mujeres que las crean.</p>
+        <p>Explora cerámica y decoración para el hogar creadas por mujeres artesanas de Santa Cruz Chinautla.</p>
       </div>
       <div className="demo-notice" role="note">
-        <strong>Catálogo de demostración.</strong> Productos, imágenes, precios y perfiles son contenido de muestra; se actualizarán con información confirmada de las artesanas.
+        <strong>Catálogo de demostración.</strong> Productos, precios y disponibilidad son ejemplos; cada artesana establecerá el precio de sus piezas. Las fotografías son ilustrativas.
       </div>
       <div className="catalog-toolbar">
         <label className="search-field">
@@ -67,7 +67,7 @@ export default function CatalogPage() {
               </button>
             ))}
           </div>
-          <p className="sidebar-demo">Todas las piezas de esta tienda son demostrativas.</p>
+          <p className="sidebar-demo">Consignación con autoría y precio definidos por cada artesana.</p>
         </aside>
         <div className="catalog-results">
           <div className="results-heading"><span>{visibleProducts.length} {visibleProducts.length === 1 ? 'pieza' : 'piezas'}</span><span>{currentCategory?.name ?? 'Todas las categorías'}</span></div>

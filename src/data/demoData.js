@@ -1,125 +1,98 @@
+const ceramicImage = 'photo-1610701596007-11502861dcfa'
+const demoTimestamp = '2026-12-07T00:00:00.000Z'
+
 export const categories = [
-  { name: 'Textiles', slug: 'textiles', detail: 'Telar, bordado y tradición', image: 'photo-1604881991720-f91add269bed' },
-  { name: 'Cerámica', slug: 'ceramica', detail: 'Barro con historia', image: 'photo-1610701596007-11502861dcfa' },
-  { name: 'Accesorios', slug: 'accesorios', detail: 'Pequeños tesoros únicos', image: 'photo-1535632066927-ab7c9ab60908' },
-  { name: 'Hogar', slug: 'hogar', detail: 'Detalles que cuentan', image: 'photo-1600210492486-724fe5c67fb0' },
+  { id: 'mesa', name: 'Cerámica de mesa', slug: 'mesa', detail: 'Piezas para compartir', image: ceramicImage, active: true },
+  { id: 'vajillas', name: 'Vajillas y tazas', slug: 'vajillas', detail: 'Hechas para cada día', image: ceramicImage, active: true },
+  { id: 'jarrones', name: 'Jarrones', slug: 'jarrones', detail: 'Formas con identidad', image: ceramicImage, active: true },
+  { id: 'decoracion', name: 'Decoración', slug: 'decoracion', detail: 'Barro que da vida al hogar', image: ceramicImage, active: true },
 ]
 
-export const artisans = [
+// Los registros son marcadores anónimos de demostración, no perfiles personales.
+export const artisans = Array.from({ length: 15 }, (_, index) => {
+  const number = String(index + 1).padStart(2, '0')
+  return {
+    id: `artesana-${number}`,
+    name: `Artesana participante ${number}`,
+    authorizedName: null,
+    municipality: 'Santa Cruz Chinautla',
+    department: 'Guatemala',
+    place: 'Santa Cruz Chinautla, Guatemala',
+    description: null,
+    story: 'Perfil de demostración. La identidad y descripción solo se publicarán cuando estén confirmadas y autorizadas por la artesana.',
+    photo: null,
+    image: ceramicImage,
+    craft: 'Cerámica y decoración para el hogar',
+    productIds: [],
+    profileStatus: 'demo',
+    isDemo: true,
+    createdAt: demoTimestamp,
+    updatedAt: demoTimestamp,
+  }
+})
+
+const productRecords = [
   {
-    id: 'maria-chavajay',
-    name: 'María Chavajay',
-    place: 'San Juan La Laguna, Sololá',
-    image: 'photo-1531123897727-8f129e1688ce',
-    craft: 'Tejido en telar de cintura',
-    story: 'Perfil de demostración. María representa a las creadoras que mantienen vivos los saberes textiles y los comparten a través de cada pieza.',
+    id: 'tazas-alba', name: 'Set de tazas Alba', categoryId: 'vajillas', artisanId: 'artesana-01', price: 320,
+    image: ceramicImage, alt: 'Tazas de cerámica en tonos naturales, fotografía ilustrativa', tag: 'Hecho a mano',
+    description: 'Pieza de demostración inspirada en la cerámica de Chinautla, pensada para acompañar los momentos cotidianos.',
+    materials: 'Cerámica (dato de demostración)', availability: 'Sujeto a confirmación con la artesana',
+    availabilityStatus: 'pending_confirmation', estimatedProductionDays: null,
   },
   {
-    id: 'rosa-ajanel',
-    name: 'Rosa Ajanel',
-    place: 'San Antonio Palopó, Sololá',
-    image: 'photo-1544005313-94ddf0286df2',
-    craft: 'Cerámica pintada a mano',
-    story: 'Perfil de demostración. Rosa encuentra inspiración en las formas de su entorno y en los objetos cotidianos hechos para acompañar el hogar.',
+    id: 'jarron-nube', name: 'Jarrón Nube', categoryId: 'jarrones', artisanId: 'artesana-02', price: 275,
+    image: ceramicImage, alt: 'Jarrón de cerámica artesanal, fotografía ilustrativa', tag: 'Pieza de taller',
+    description: 'Una forma de demostración con carácter artesanal, pensada como acento para un espacio del hogar.',
+    materials: 'Cerámica (dato de demostración)', availability: 'Sujeto a confirmación con la artesana',
+    availabilityStatus: 'pending_confirmation', estimatedProductionDays: null,
   },
   {
-    id: 'juana-ical',
-    name: 'Juana Ical',
-    place: 'Cobán, Alta Verapaz',
-    image: 'photo-1534528741775-53994a69daeb',
-    craft: 'Bordado tradicional',
-    story: 'Perfil de demostración. Juana explora el color y el bordado como una forma de contar historias que se transmiten entre generaciones.',
+    id: 'plato-tierra', name: 'Plato Tierra', categoryId: 'mesa', artisanId: 'artesana-03', price: 210,
+    image: ceramicImage, alt: 'Plato de cerámica artesanal, fotografía ilustrativa', tag: 'Para compartir',
+    description: 'Pieza de mesa de demostración que celebra el trabajo manual y la tradición alfarera de Santa Cruz Chinautla.',
+    materials: 'Cerámica (dato de demostración)', availability: 'Sujeto a confirmación con la artesana',
+    availabilityStatus: 'pending_confirmation', estimatedProductionDays: null,
   },
   {
-    id: 'lucia-choc',
-    name: 'Lucía Choc',
-    place: 'Santiago Atitlán, Sololá',
-    image: 'photo-1531123897727-8f129e1688ce',
-    craft: 'Accesorios hechos a mano',
-    story: 'Perfil de demostración. Lucía transforma materiales y detalles pequeños en accesorios pensados para acompañar cada día.',
+    id: 'maceta-barro', name: 'Maceta Barro', categoryId: 'decoracion', artisanId: 'artesana-04', price: 240,
+    image: ceramicImage, alt: 'Maceta de cerámica artesanal, fotografía ilustrativa', tag: 'Para el hogar',
+    description: 'Objeto decorativo de demostración, creado para sumar calidez y oficio a los espacios cotidianos.',
+    materials: 'Cerámica (dato de demostración)', availability: 'Sujeto a confirmación con la artesana',
+    availabilityStatus: 'pending_confirmation', estimatedProductionDays: null,
+  },
+  {
+    id: 'cuenco-luna', name: 'Cuenco Luna', categoryId: 'mesa', artisanId: 'artesana-05', price: 185,
+    image: ceramicImage, alt: 'Cuenco de cerámica en tonos naturales, fotografía ilustrativa', tag: 'Pieza única',
+    description: 'Cuenco de demostración para la mesa o el hogar. Su precio final debe ser establecido por la artesana.',
+    materials: 'Cerámica (dato de demostración)', availability: 'Sujeto a confirmación con la artesana',
+    availabilityStatus: 'pending_confirmation', estimatedProductionDays: null,
+  },
+  {
+    id: 'florero-raiz', name: 'Florero Raíz', categoryId: 'decoracion', artisanId: 'artesana-06', price: 295,
+    image: ceramicImage, alt: 'Florero de cerámica, fotografía ilustrativa', tag: 'Hecho a mano',
+    description: 'Pieza decorativa de demostración que acerca el trabajo de las artesanas de Chinautla a nuevos hogares.',
+    materials: 'Cerámica (dato de demostración)', availability: 'Sujeto a confirmación con la artesana',
+    availabilityStatus: 'pending_confirmation', estimatedProductionDays: null,
   },
 ]
 
-export const products = [
-  {
-    id: 'bolso-ixchel',
-    name: 'Bolso Ixchel',
-    category: 'Textiles',
-    artisanId: 'maria-chavajay',
-    price: 485,
-    image: 'photo-1604881991720-f91add269bed',
-    alt: 'Textil artesanal tejido en tonos naturales',
-    tag: 'Pieza única',
-    description: 'Un accesorio de demostración inspirado en los colores y las tramas del tejido guatemalteco. Cada detalle celebra el trabajo hecho a mano.',
-    materials: 'Textil tejido y forro de algodón (datos de demostración)',
-    availability: 'Disponibilidad de demostración',
-  },
-  {
-    id: 'tazas-alba',
-    name: 'Set de tazas Alba',
-    category: 'Cerámica',
-    artisanId: 'rosa-ajanel',
-    price: 320,
-    image: 'photo-1610701596007-11502861dcfa',
-    alt: 'Tazas de cerámica artesanal en tonos naturales',
-    tag: 'Hecho a mano',
-    description: 'Un set de demostración para la mesa de todos los días, con formas sencillas y acabados que dejan ver el carácter de la cerámica.',
-    materials: 'Cerámica esmaltada (datos de demostración)',
-    availability: 'Disponibilidad de demostración',
-  },
-  {
-    id: 'camino-sol',
-    name: 'Camino de mesa Sol',
-    category: 'Textiles',
-    artisanId: 'juana-ical',
-    price: 560,
-    image: 'photo-1604881991720-f91add269bed',
-    alt: 'Textil artesanal con trama y colores cálidos',
-    tag: 'Telar de cintura',
-    description: 'Un textil de demostración para vestir la mesa con color, trama y un ritmo inspirado en las técnicas tradicionales.',
-    materials: 'Algodón (datos de demostración)',
-    availability: 'Disponibilidad de demostración',
-  },
-  {
-    id: 'aretes-tierra',
-    name: 'Aretes Tierra',
-    category: 'Accesorios',
-    artisanId: 'lucia-choc',
-    price: 185,
-    image: 'photo-1535632066927-ab7c9ab60908',
-    alt: 'Aretes artesanales hechos a mano',
-    tag: 'Edición limitada',
-    description: 'Un par de aretes de demostración con una silueta ligera y detalles inspirados en la riqueza de los materiales naturales.',
-    materials: 'Materiales mixtos (datos de demostración)',
-    availability: 'Disponibilidad de demostración',
-  },
-  {
-    id: 'cojin-lago',
-    name: 'Funda de cojín Lago',
-    category: 'Hogar',
-    artisanId: 'maria-chavajay',
-    price: 390,
-    image: 'photo-1600210492486-724fe5c67fb0',
-    alt: 'Detalle textil artesanal para el hogar',
-    tag: 'Para el hogar',
-    description: 'Una funda de cojín de demostración que aporta textura y calidez a los espacios cotidianos.',
-    materials: 'Textil y algodón (datos de demostración)',
-    availability: 'Disponibilidad de demostración',
-  },
-  {
-    id: 'jarron-nube',
-    name: 'Jarrón Nube',
-    category: 'Cerámica',
-    artisanId: 'rosa-ajanel',
-    price: 275,
-    image: 'photo-1610701596007-11502861dcfa',
-    alt: 'Pieza de cerámica artesanal hecha a mano',
-    tag: 'Pieza de taller',
-    description: 'Un jarrón de demostración de líneas orgánicas, pensado como acento sencillo para cualquier rincón.',
-    materials: 'Cerámica (datos de demostración)',
-    availability: 'Disponibilidad de demostración',
-  },
-]
+export const products = productRecords.map((product) => {
+  const category = categories.find((candidate) => candidate.id === product.categoryId)
+  return {
+    ...product,
+    category: category.name,
+    artisanPriceGTQ: product.price,
+    images: [{ storagePath: null, demoSource: product.image, alt: product.alt, isIllustrative: true, authorized: false }],
+    publicationStatus: 'published',
+    isDemo: true,
+    createdAt: demoTimestamp,
+    updatedAt: demoTimestamp,
+  }
+})
+
+artisans.forEach((artisan) => {
+  artisan.productIds = products.filter((product) => product.artisanId === artisan.id).map((product) => product.id)
+})
 
 export function getArtisan(artisanId) {
   return artisans.find((artisan) => artisan.id === artisanId)
